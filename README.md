@@ -280,14 +280,10 @@ Ultrasonic-Smart-Parking-System/
 │
 ├── simulation/
 │   ├── diagram.json
-│   ├── wokwi.toml
 │   └── libraries.txt
-│
 ├── images/
 │   └── wokwi-simulation.png
-│
 ├── README.md
-│
 └── LICENSE
 ```
 
