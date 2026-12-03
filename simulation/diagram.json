@@ -1,1 +1,134 @@
 
+{
+  "version": 1,
+  "author": "SRM PBL3 - Smart Parking System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 100,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sensor",
+      "top": -100,
+      "left": 400,
+      "attrs": {
+        "distance": "150"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 300,
+      "left": 350,
+      "attrs": {
+        "pins": "full"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green",
+      "top": 0,
+      "left": 650,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg",
+      "top": 50,
+      "left": 750,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "yellow",
+      "top": 120,
+      "left": 650,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ry",
+      "top": 170,
+      "left": 750,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red",
+      "top": 240,
+      "left": 650,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rr",
+      "top": 290,
+      "left": 750,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 400,
+      "left": 650,
+      "attrs": {
+        "volume": "0.3"
+      }
+    }
+  ],
+  "connections": [
+    ["uno:5V", "sensor:VCC", "red", []],
+    ["uno:GND.1", "sensor:GND", "black", []],
+    ["uno:2", "sensor:TRIG", "green", []],
+    ["uno:3", "sensor:ECHO", "blue", []],
+
+    ["uno:4", "green:A", "green", []],
+    ["green:C", "rg:1", "green", []],
+    ["rg:2", "uno:GND.1", "black", []],
+
+    ["uno:5", "yellow:A", "green", []],
+    ["yellow:C", "ry:1", "green", []],
+    ["ry:2", "uno:GND.1", "black", []],
+
+    ["uno:6", "red:A", "green", []],
+    ["red:C", "rr:1", "green", []],
+    ["rr:2", "uno:GND.1", "black", []],
+
+    ["uno:7", "buzzer:2", "orange", []],
+    ["buzzer:1", "uno:GND.1", "black", []],
+
+    ["uno:5V", "lcd:VDD", "red", []],
+    ["uno:GND.1", "lcd:VSS", "black", []],
+    ["uno:GND.1", "lcd:V0", "black", []],
+    ["uno:GND.1", "lcd:RW", "black", []],
+
+    ["uno:8", "lcd:RS", "green", []],
+    ["uno:9", "lcd:E", "green", []],
+
+    ["uno:10", "lcd:D4", "green", []],
+    ["uno:11", "lcd:D5", "green", []],
+    ["uno:12", "lcd:D6", "green", []],
+    ["uno:13", "lcd:D7", "green", []],
+
+    ["uno:5V", "lcd:A", "red", []],
+    ["uno:GND.1", "lcd:K", "black", []]
+  ],
+  "dependencies": {}
+}
