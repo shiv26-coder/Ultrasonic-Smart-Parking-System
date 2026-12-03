@@ -1,11 +1,5 @@
 # Ultrasonic Smart Parking Assistance and Proximity Alert System using ATmega328P
 
-\<p align="center">   \<strong>An embedded-system-based parking assistance solution using ultrasonic distance measurement and real-time proximity alerts.\</strong> \</p>
-
-\<p align="center">   ![Platform]\([https://img.shields.io/badge/Platform-ATmega328P-blue](https://img.shields.io/badge/Platform-ATmega328P-blue))   ![Language]\([https://img.shields.io/badge/Language-Arduino%20C%2B%2B-orange](https://img.shields.io/badge/Language-Arduino%20C%2B%2B-orange))   ![Simulation]\([https://img.shields.io/badge/Simulation-Wokwi-purple](https://img.shields.io/badge/Simulation-Wokwi-purple))   ![Domain]\([https://img.shields.io/badge/Domain-Embedded%20Systems-green](https://img.shields.io/badge/Domain-Embedded%20Systems-green))   ![License]\([https://img.shields.io/badge/License-MIT-lightgrey](https://img.shields.io/badge/License-MIT-lightgrey)) \</p>
-
----
-
 ## 1. Project Overview
 
 Parking in restricted spaces can be challenging, particularly when the driver has limited visibility of nearby obstacles. Accurate distance measurement and timely alerts can help reduce the risk of accidental collisions during parking.
