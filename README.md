@@ -1,9 +1,8 @@
 # Ultrasonic Smart Parking Assistance and Proximity Alert System using ATmega328P
 
-<p align="center">
-  <strong>An embedded-system-based parking assistance solution using ultrasonic distance measurement and real-time proximity alerts.</strong>
-</p>
+\<p align="center">   \<strong>An embedded-system-based parking assistance solution using ultrasonic distance measurement and real-time proximity alerts.\</strong> \</p>
 
+\<p align="center">   ![Platform]\([https://img.shields.io/badge/Platform-ATmega328P-blue](https://img.shields.io/badge/Platform-ATmega328P-blue))   ![Language]\([https://img.shields.io/badge/Language-Arduino%20C%2B%2B-orange](https://img.shields.io/badge/Language-Arduino%20C%2B%2B-orange))   ![Simulation]\([https://img.shields.io/badge/Simulation-Wokwi-purple](https://img.shields.io/badge/Simulation-Wokwi-purple))   ![Domain]\([https://img.shields.io/badge/Domain-Embedded%20Systems-green](https://img.shields.io/badge/Domain-Embedded%20Systems-green))   ![License]\([https://img.shields.io/badge/License-MIT-lightgrey](https://img.shields.io/badge/License-MIT-lightgrey)) \</p>
 
 ---
 
@@ -29,16 +28,16 @@ The project is developed and tested using the Wokwi online electronics simulator
 
 ## 3. Hardware Components
 
-| Component | Purpose |
-|---|---|
+| Component                   | Purpose                                           |
+| --------------------------- | ------------------------------------------------- |
 | ATmega328P-based controller | Processes sensor readings and controls the system |
-| Ultrasonic sensor | Measures the distance to nearby obstacles |
-| 16×2 LCD | Displays distance and parking status |
-| Green LED | Indicates a safe distance |
-| Yellow LED | Indicates a caution condition |
-| Red LED | Indicates warning and critical conditions |
-| Piezo buzzer | Generates proximity alerts |
-| Connecting wires | Establishes electrical connections |
+| Ultrasonic sensor           | Measures the distance to nearby obstacles         |
+| 16×2 LCD                    | Displays distance and parking status              |
+| Green LED                   | Indicates a safe distance                         |
+| Yellow LED                  | Indicates a caution condition                     |
+| Red LED                     | Indicates warning and critical conditions         |
+| Piezo buzzer                | Generates proximity alerts                        |
+| Connecting wires            | Establishes electrical connections                |
 
 ## 4. System Architecture
 
@@ -82,31 +81,31 @@ The following pin assignments are taken from the actual Wokwi sketch.
 ### 5.1 Ultrasonic Sensor
 
 | Sensor Pin | Controller Pin |
-|---|---|
-| TRIG | D2 |
-| ECHO | D3 |
+| ---------- | -------------- |
+| TRIG       | D2             |
+| ECHO       | D3             |
 
 ### 5.2 LED and Audio Connections
 
-| Component | Controller Pin |
-|---|---|
-| Green LED | D4 |
-| Yellow LED | D5 |
-| Red LED | D6 |
-| Audio alert output | D7 |
+| Component          | Controller Pin |
+| ------------------ | -------------- |
+| Green LED          | D4             |
+| Yellow LED         | D5             |
+| Red LED            | D6             |
+| Audio alert output | D7             |
 
 ### 5.3 LCD Connections
 
 The 16×2 LCD is interfaced using the LiquidCrystal library.
 
 | LCD Signal | Controller Pin |
-|---|---|
-| RS | D8 |
-| EN | D9 |
-| D4 | D10 |
-| D5 | D11 |
-| D6 | D12 |
-| D7 | D13 |
+| ---------- | -------------- |
+| RS         | D8             |
+| EN         | D9             |
+| D4         | D10            |
+| D5         | D11            |
+| D6         | D12            |
+| D7         | D13            |
 
 ## 6. Working Principle
 
@@ -130,12 +129,12 @@ The sensor measurement has a timeout of 30 milliseconds. If no echo is received,
 
 The measured distance is classified into four operating conditions.
 
-| Condition | Distance | LED Indication |
-|---|---|---|
-| SAFE | Above 100 cm | Green |
-| CAUTION | Above 50 cm up to 100 cm | Yellow |
-| WARNING | Above 20 cm up to 50 cm | Red |
-| CRITICAL | 20 cm or below | Red |
+| Condition | Distance                 | LED Indication |
+| --------- | ------------------------ | -------------- |
+| SAFE      | Above 100 cm             | Green          |
+| CAUTION   | Above 50 cm up to 100 cm | Yellow         |
+| WARNING   | Above 20 cm up to 50 cm  | Red            |
+| CRITICAL  | 20 cm or below           | Red            |
 
 If no echo is received, the LCD displays a sensor-checking message.
 
@@ -151,13 +150,13 @@ The three LEDs provide an immediate indication of obstacle proximity.
 
 The audio alert changes according to the detected proximity condition.
 
-| Condition | Audio Behaviour |
-|---|---|
-| SAFE | No alert |
-| CAUTION | Slow intermittent alert |
-| WARNING | Faster intermittent alert |
-| CRITICAL | Continuous 2000 Hz tone |
-| NO_ECHO | No alert |
+| Condition | Audio Behaviour           |
+| --------- | ------------------------- |
+| SAFE      | No alert                  |
+| CAUTION   | Slow intermittent alert   |
+| WARNING   | Faster intermittent alert |
+| CRITICAL  | Continuous 2000 Hz tone   |
+| NO_ECHO   | No alert                  |
 
 The alert interval is controlled using the `millis()` function, allowing the main loop to continue executing without blocking delays for audio patterns.
 
@@ -167,13 +166,13 @@ The LCD displays the measured distance and the corresponding parking condition.
 
 The display supports the following messages:
 
-| Condition | LCD Status |
-|---|---|
-| SAFE | Status: SAFE |
-| CAUTION | Status: CAUTION |
-| WARNING | Status: WARNING |
-| CRITICAL | STOP! TOO CLOSE |
-| NO_ECHO | Sensor checking |
+| Condition | LCD Status      |
+| --------- | --------------- |
+| SAFE      | Status: SAFE    |
+| CAUTION   | Status: CAUTION |
+| WARNING   | Status: WARNING |
+| CRITICAL  | STOP! TOO CLOSE |
+| NO_ECHO   | Sensor checking |
 
 During startup, the LCD displays:
 
@@ -190,15 +189,15 @@ The project is implemented using Arduino C/C++.
 
 The software is divided into functional sections:
 
-| Function | Responsibility |
-|---|---|
-| `measureDistance()` | Measures echo duration and calculates distance |
-| `classifyDistance()` | Determines the current proximity condition |
-| `controlLEDs()` | Controls the three LED indicators |
-| `controlBuzzer()` | Generates proximity-dependent audio alerts |
-| `displayLCD()` | Displays distance and system status |
-| `setup()` | Initialises pins, LCD and serial communication |
-| `loop()` | Executes periodic measurements and system control |
+| Function             | Responsibility                                    |
+| -------------------- | ------------------------------------------------- |
+| `measureDistance()`  | Measures echo duration and calculates distance    |
+| `classifyDistance()` | Determines the current proximity condition        |
+| `controlLEDs()`      | Controls the three LED indicators                 |
+| `controlBuzzer()`    | Generates proximity-dependent audio alerts        |
+| `displayLCD()`       | Displays distance and system status               |
+| `setup()`            | Initialises pins, LCD and serial communication    |
+| `loop()`             | Executes periodic measurements and system control |
 
 ### 8.1 Measurement Timing
 
@@ -258,7 +257,7 @@ Wokwi allows the embedded circuit and Arduino program to be tested in a virtual 
 
 ### Live Simulation
 
-**[Open the Ultrasonic Smart Parking Wokwi Project](https://wokwi.com/projects/479794290477446145)**
+[**Open the Ultrasonic Smart Parking Wokwi Project**](https://wokwi.com/projects/479794290477446145)
 
 ### Simulation Verification
 
@@ -275,7 +274,7 @@ The simulation is intended to verify:
 
 Add your actual Wokwi simulation screenshot to the `images` directory using the filename `wokwi-simulation.png`.
 
-![Wokwi Smart Parking Simulation](images/wokwi-simulation.png)
+
 
 ## 10. Repository Structure
 
@@ -339,10 +338,10 @@ The Wokwi simulation provides a convenient environment for developing and testin
 
 ---
 
-<p align="center">
-  **Developed as an Embedded Systems Project**
-</p>
+\<p align="center">
+&#x20; \*\*Developed as an Embedded Systems Project\*\*
+\</p>
 
-<p align="center">
-  Designed, programmed and simulated using Wokwi and Arduino C/C++.
-</p>
+\<p align="center">
+&#x20; Designed, programmed and simulated using Wokwi and Arduino C/C++.
+\</p>
